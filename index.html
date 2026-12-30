@@ -149,6 +149,17 @@
       color: var(--sindoor);
     }
 
+    .event-date-eyebrow {
+      font-size: clamp(0.92rem, 0.45vw + 0.8rem, 1.3rem);
+      font-weight: 700;
+      letter-spacing: clamp(0.06em, 0.55vw, 0.22em);
+    }
+
+    .invite-date-emphasis {
+      font-size: 1.18em;
+      font-weight: 700;
+    }
+
     .eyebrow-light { color: var(--gold-bright); }
 
     /* Full-bleed hand-painted rosette tapestry divider between open sections */
@@ -829,9 +840,9 @@
 
     .hero-date-line {
       margin-top: 8px;
-      font-size: clamp(1.06rem, 0.5vw + 0.9rem, 1.52rem);
+      font-size: clamp(1.2rem, 0.6vw + 1.02rem, 1.72rem);
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--cream-bright);
       text-shadow: 0 2px 12px rgba(10, 22, 26, 0.7);
@@ -933,9 +944,9 @@
 
     .cal-month-title {
       text-align: center;
-      font-size: clamp(1.24rem, 0.6vw + 1.05rem, 1.72rem);
+      font-size: clamp(1.36rem, 0.65vw + 1.16rem, 1.88rem);
       font-weight: 700;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--teal-deep);
       margin-bottom: 18px;
@@ -962,7 +973,7 @@
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
-      font-size: clamp(1rem, 0.45vw + 0.85rem, 1.38rem);
+      font-size: clamp(1.08rem, 0.5vw + 0.92rem, 1.5rem);
       font-weight: 700;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
@@ -1340,7 +1351,7 @@
     .rsvp-event-row:first-child { border-top: 1px solid rgba(194, 150, 72, 0.45); }
 
     .rsvp-ev-name { font-size: clamp(1.16rem, 0.45vw + 0.98rem, 1.48rem); font-weight: 700; color: var(--sindoor); }
-    .rsvp-ev-date { display: block; font-size: clamp(0.96rem, 0.35vw + 0.84rem, 1.22rem); color: var(--ink-muted); font-weight: 700; }
+    .rsvp-ev-date { display: block; font-size: clamp(1.08rem, 0.4vw + 0.94rem, 1.38rem); color: var(--ink-muted); font-weight: 700; }
 
     .yn-group { display: inline-flex; gap: 8px; }
 
@@ -1614,7 +1625,7 @@
                 <span class="couple-highlight sindoor-heading">Kashyap</span>
                 son of <strong>Shri Rakeshbhai Vitthalbhai Patel</strong> and <strong>Smt. Smitaben Rakeshbhai Patel</strong> of Dhavat,
               </p>
-              <p>on <strong>Friday, 22 January 2027</strong> (Posh Sud Punam, Samvat 2083).</p>
+              <p>on <strong class="invite-date-emphasis">Friday, 22 January 2027</strong> (Posh Sud Punam, Samvat 2083).</p>
               <p><em>Please join us and bless the newlyweds.</em></p>
             </div>
 
@@ -1668,7 +1679,7 @@
         </div>
         <div class="open-band band-mehndi-canvas event-open-body">
           <div class="content-flow gsap-reveal">
-            <p class="eyebrow eyebrow-light">Tuesday, 19 January 2027</p>
+            <p class="eyebrow eyebrow-light event-date-eyebrow">Tuesday, 19 January 2027</p>
             <h2 class="section-script-title cream-heading">Mehndi</h2>
             <div class="gold-rule gold-rule-light" aria-hidden="true"></div>
 
@@ -1697,7 +1708,7 @@
         </div>
         <div class="open-band band-sangeet-canvas event-open-body">
           <div class="content-flow gsap-reveal">
-            <p class="eyebrow eyebrow-light">Wednesday, 20 January 2027</p>
+            <p class="eyebrow eyebrow-light event-date-eyebrow">Wednesday, 20 January 2027</p>
             <h2 class="section-script-title cream-heading">Sangeet</h2>
             <div class="gold-rule gold-rule-light" aria-hidden="true"></div>
 
@@ -1730,7 +1741,7 @@
         </div>
         <div class="open-band band-wedding-canvas event-open-body">
           <div class="content-flow gsap-reveal">
-            <p class="eyebrow eyebrow-light">Friday, 22 January 2027</p>
+            <p class="eyebrow eyebrow-light event-date-eyebrow">Friday, 22 January 2027</p>
             <h2 class="section-script-title cream-heading">Wedding</h2>
             <div class="gold-rule gold-rule-light" aria-hidden="true"></div>
 
@@ -2125,7 +2136,76 @@
         if (petalTimer) { window.clearInterval(petalTimer); petalTimer = null; }
         if (petalLayer) petalLayer.textContent = '';
         activePetals = 0;
+        activeInteractivePetals = 0;
       }
+
+      /* 5b. Interactive real flower petals on touch & mouse movement */
+      var activeInteractivePetals = 0;
+      var MAX_INTERACTIVE_PETALS = 26;
+      var lastMoveTime = 0;
+      var lastMoveX = -999;
+      var lastMoveY = -999;
+
+      function spawnBurstPetal(x, y, spreadX, spreadY, minSize, maxSize) {
+        if (!petalLayer || prefersReducedMotion() || document.hidden || activeInteractivePetals >= MAX_INTERACTIVE_PETALS) return;
+        activeInteractivePetals++;
+        var img = document.createElement('img');
+        img.className = 'falling-petal';
+        img.src = PETAL_SRCS[Math.floor(Math.random() * PETAL_SRCS.length)];
+        img.alt = '';
+        var size = minSize + Math.random() * (maxSize - minSize);
+        var dx = (Math.random() - 0.5) * spreadX;
+        var dy = spreadY + Math.random() * 90;
+        var lift = -(16 + Math.random() * 28);
+        var rot0 = Math.random() * 360;
+        var rot1 = rot0 + (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 260);
+        img.style.width = size + 'px';
+        img.style.height = 'auto';
+        img.style.left = x + 'px';
+        img.style.top = y + 'px';
+        img.style.marginLeft = (-size / 2) + 'px';
+        img.style.marginTop = (-size / 2) + 'px';
+        img.style.opacity = '0';
+        petalLayer.appendChild(img);
+
+        if (img.animate) {
+          var anim = img.animate([
+            { transform: 'translate3d(0, 0, 0) scale(0.55) rotate(' + rot0 + 'deg) rotateY(0deg)', opacity: 0 },
+            { transform: 'translate3d(' + (dx * 0.35) + 'px, ' + lift + 'px, 0) scale(1) rotate(' + (rot0 + (rot1 - rot0) * 0.25) + 'deg) rotateY(90deg)', opacity: 0.88, offset: 0.22 },
+            { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(0.85) rotate(' + rot1 + 'deg) rotateY(320deg)', opacity: 0 }
+          ], {
+            duration: 1650 + Math.random() * 950,
+            easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)',
+            fill: 'forwards'
+          });
+          anim.onfinish = function () {
+            img.remove();
+            activeInteractivePetals = Math.max(0, activeInteractivePetals - 1);
+          };
+        } else {
+          img.remove();
+          activeInteractivePetals = Math.max(0, activeInteractivePetals - 1);
+        }
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (prefersReducedMotion()) return;
+        var count = e.pointerType === 'touch' ? 5 : 4;
+        for (var i = 0; i < count; i++) {
+          spawnBurstPetal(e.clientX, e.clientY, 130, 120, 14, 24);
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointermove', function (e) {
+        if (prefersReducedMotion() || e.pointerType !== 'mouse') return;
+        var now = Date.now();
+        var dist = Math.hypot(e.clientX - lastMoveX, e.clientY - lastMoveY);
+        if (now - lastMoveTime < 110 || dist < 26) return;
+        lastMoveTime = now;
+        lastMoveX = e.clientX;
+        lastMoveY = e.clientY;
+        spawnBurstPetal(e.clientX, e.clientY, 72, 95, 13, 22);
+      }, { passive: true });
 
       /* 6. 3D SWINGING HAVELI DOORS + CAMOUFLAGE ZOOM DISSOLVE */
       var coverGate = document.getElementById('cover-gate');
