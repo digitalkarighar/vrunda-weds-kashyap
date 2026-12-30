@@ -830,6 +830,7 @@
     .hero-date-line {
       margin-top: 8px;
       font-size: clamp(1.06rem, 0.5vw + 0.9rem, 1.52rem);
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--cream-bright);
@@ -957,12 +958,12 @@
       border-bottom: 1px solid rgba(194, 150, 72, 0.45);
     }
 
-    .cal-cell {
+      .cal-cell {
       aspect-ratio: 1 / 1;
       display: grid;
       place-items: center;
       font-size: clamp(1rem, 0.45vw + 0.85rem, 1.38rem);
-      font-weight: 500;
+      font-weight: 700;
       color: var(--ink);
       font-variant-numeric: tabular-nums;
       text-decoration: none;
@@ -1339,7 +1340,7 @@
     .rsvp-event-row:first-child { border-top: 1px solid rgba(194, 150, 72, 0.45); }
 
     .rsvp-ev-name { font-size: clamp(1.16rem, 0.45vw + 0.98rem, 1.48rem); font-weight: 700; color: var(--sindoor); }
-    .rsvp-ev-date { display: block; font-size: clamp(0.96rem, 0.35vw + 0.84rem, 1.22rem); color: var(--ink-muted); font-weight: 400; }
+    .rsvp-ev-date { display: block; font-size: clamp(0.96rem, 0.35vw + 0.84rem, 1.22rem); color: var(--ink-muted); font-weight: 700; }
 
     .yn-group { display: inline-flex; gap: 8px; }
 
@@ -1573,7 +1574,7 @@
           <div class="hero-sky-text gsap-reveal">
             <p class="hero-swaminarayan">Jai Shri Swaminarayan</p>
             <h2 class="hero-couple-name gold-heading">Vrunda &amp; Kashyap</h2>
-            <p class="hero-date-line">Friday, 22 January 2027 • Vadodara</p>
+            <p class="hero-date-line"><strong>Friday, 22 January 2027</strong> • Vadodara</p>
           </div>
         </div>
 
@@ -1602,7 +1603,7 @@
             <div class="gold-rule" aria-hidden="true"></div>
 
             <div class="invite-prose">
-              <p>With Jai Shri Swaminarayan from Late Shri Kanubhai Thakorbhai Patel and Late Kalpanaben Kanubhai Patel, of Jhadeshwar.</p>
+              <p>With Jai Shri Swaminarayan from Late Shri Kanubhai Thakorbhai Patel and Late Kalpanaben Kanubhai Patel, of Zadeshwar.</p>
               <p>With great joy, and by the boundless grace of Brahmaswarup P.P. Hariprasad Swamiji and Pragat Guruhari P.P. Premswaroop Swamiji, we invite you to the wedding of</p>
               <p>
                 <span class="couple-highlight sindoor-heading">Vrunda</span>
@@ -1848,7 +1849,8 @@
           <p class="eyebrow eyebrow-light">With Warm Regards</p>
           <div class="gold-rule gold-rule-light" aria-hidden="true"></div>
 
-          <div class="closing-names">
+            <div class="closing-names">
+            Akash Bharatbhai Patel<br />
             Pratikshbhai Kanubhai Patel<br />
             Jigishaben Pratikshbhai Patel<br />
             Smit Nimeshbhai Patel<br />
@@ -2308,7 +2310,7 @@
       moreBtn.addEventListener('click', renderNextBlessings);
       function loadApprovedBlessings() {
         if (!CONFIG.SCRIPT_URL) return;
-        fetch(CONFIG.SCRIPT_URL + '?action=blessings', { method: 'GET' })
+        fetch(CONFIG.SCRIPT_URL + '?action=blessings&_t=' + Date.now(), { method: 'GET', cache: 'no-store' })
           .then(function (res) { return res.json(); })
           .then(function (data) { if (data && Array.isArray(data.blessings)) { allBlessings = data.blessings; shownCount = 0; blessingsListEl.textContent = ''; renderNextBlessings(); } })
           .catch(function () {});
