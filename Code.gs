@@ -68,8 +68,8 @@ function setupSheets() {
       'token'
     ]);
     blessSheet.setFrozenRows(1);
-    // Add checkboxes in column D for convenient one-click approval
-    blessSheet.getRange('D2:D500').insertCheckboxes();
+    // Checkboxes are added per row automatically when each blessing arrives
+    // (avoiding pre-filling D2:D500, which pushes appendRow() down to row 501).
   }
 }
 
@@ -227,14 +227,25 @@ function doPost(e) {
         blessSheet = ss.getSheetByName('Blessings');
       }
 
-      var nextRow = blessSheet.getLastRow() + 1;
-      blessSheet.appendRow([
+      // Find the first truly empty row based on column A (timestamp),
+      // so existing blank checkboxes in D2:D500 never push new rows to row 501+.
+      var colA = blessSheet.getRange(1, 1, Math.max(1, blessSheet.getMaxRows()), 1).getValues();
+      var nextRow = 2;
+      for (var r = 1; r < colA.length; r++) {
+        if (colA[r][0] === '' || colA[r][0] == null) {
+          nextRow = r + 1;
+          break;
+        }
+        nextRow = r + 2;
+      }
+
+      blessSheet.getRange(nextRow, 1, 1, 5).setValues([[
         now,
         safeCell(bName),
         safeCell(bMessage),
         false, // Must be manually ticked/approved by family
         safeCell(token)
-      ]);
+      ]]);
       blessSheet.getRange(nextRow, 4).insertCheckboxes();
 
       return jsonResponse({ ok: true });
