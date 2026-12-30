@@ -155,11 +155,11 @@
     .rosette-divider {
       position: relative;
       width: 100%;
-      height: 22px;
+      height: 26px;
       background-image: url("images/border-rosette.webp");
       background-repeat: repeat-x;
-      background-position: center;
-      background-size: auto 22px;
+      background-position: left center;
+      background-size: auto 26px;
       border-top: 1px solid rgba(194, 150, 72, 0.72);
       border-bottom: 1px solid rgba(194, 150, 72, 0.72);
       box-shadow: 0 4px 18px rgba(24, 10, 6, 0.24);
@@ -859,11 +859,7 @@
       align-items: flex-end;
       justify-content: center;
       overflow: hidden;
-      background-color: var(--cream);
-      background-image: url("images/paper.webp");
-      background-repeat: repeat;
-      background-size: 420px 420px;
-      border-radius: 2px;
+      background: transparent;
     }
 
     .portrait-frame img {
@@ -1527,7 +1523,6 @@
       <p class="cover-invocation">Shree Ganeshay Namah</p>
       <div class="gold-rule gold-rule-light" aria-hidden="true"></div>
       <h1 class="cover-names gold-heading">Vrunda <span class="cover-amp">&amp;</span> Kashyap</h1>
-      <p class="cover-date">Friday, 22 January 2027</p>
 
       <button type="button" class="seal-trigger" id="open-btn" aria-label="Tap to open wedding invitation">
         <span class="seal-frame">
@@ -1595,14 +1590,12 @@
                 <div class="portrait-frame">
                   <img src="images/maharaj.webp" alt="Akshar Purushottam Maharaj" loading="lazy" decoding="async" />
                 </div>
-                <figcaption class="portrait-caption">Akshar Purushottam Maharaj</figcaption>
               </figure>
 
               <figure class="portrait-card">
                 <div class="portrait-frame">
                   <img src="images/swamiji.webp" alt="Hariprasad Swamiji" loading="lazy" decoding="async" />
                 </div>
-                <figcaption class="portrait-caption">Hariprasad Swamiji</figcaption>
               </figure>
             </div>
 
@@ -1876,9 +1869,8 @@
   </div>
 
   <!-- Optional background audio -->
-  <audio id="bg-audio" preload="none" loop>
+  <audio id="bg-audio" preload="metadata" loop>
     <source src="audio/music.mp3" type="audio/mpeg" />
-    <source src="audio/music.m4a" type="audio/mp4" />
   </audio>
 
   <button type="button" id="music-btn" class="fab fab-music is-hidden" aria-label="Toggle music" aria-pressed="false">
