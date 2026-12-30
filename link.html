@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
+  <meta name="theme-color" content="#8F221C" />
+  <title>Create Guest Invitation Link — Vrunda &amp; Kashyap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --wine: #8F221C;
+      --wine-deep: #681712;
+      --wine-soft: #A8342A;
+      --teal: #3B6572;
+      --teal-deep: #294A54;
+      --olive: #5E662B;
+      --ivory: #F6EFE0;
+      --gold: #C29648;
+      --gold-bright: #F1D9A2;
+      --gold-deep: #856124;
+      --ink: #2A1916;
+      --ink-muted: #5C443D;
+      --font-script: 'Great Vibes', Georgia, serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(241, 217, 162, 0.16), transparent 58%),
+        linear-gradient(160deg, #2D4E58 0%, #3E6673 50%, #4E5724 100%);
+      padding: clamp(18px, 4vw, 40px) clamp(12px, 3vw, 24px) 56px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--ivory);
+      background-image: url("images/paper.webp");
+      background-size: 420px 420px;
+      background-repeat: repeat;
+      border: 3px solid var(--wine);
+      box-shadow:
+        0 26px 65px rgba(15, 22, 24, 0.48),
+        0 6px 18px rgba(15, 22, 24, 0.28);
+      padding: clamp(32px, 5vw, 52px) clamp(20px, 4.5vw, 42px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(194, 150, 72, 0.72);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 18px;
+      background-image: url("images/border-rosette.webp");
+      background-repeat: repeat-x;
+      background-size: auto 18px;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-deep);
+      margin: 0 0 6px;
+    }
+
+    .couple {
+      margin: 0;
+      text-align: center;
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(2.4rem, 7vw, 3.3rem);
+      line-height: 1.15;
+      background: linear-gradient(135deg, #8C6A2E 0%, #C6A15B 42%, #7D5B21 75%, #B88F46 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h1 {
+      margin: 4px 0 8px;
+      text-align: center;
+      font-size: clamp(1.35rem, 3.5vw, 1.7rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--wine);
+    }
+
+    .subtitle {
+      margin: 0 auto 26px;
+      max-width: 46ch;
+      text-align: center;
+      font-size: 1rem;
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+
+    .divider {
+      width: 120px;
+      height: 1px;
+      margin: 0 auto 26px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .field { margin-bottom: 20px; }
+
+    label, .legend {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--wine);
+      margin-bottom: 7px;
+    }
+
+    .input, .select {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1px solid rgba(140, 106, 46, 0.55);
+      border-radius: 2px;
+      background: rgba(255, 252, 245, 0.88);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      line-height: 1.4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input:focus, .select:focus {
+      outline: none;
+      border-color: var(--wine);
+      box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.28);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 560px) {
+      .two-col { grid-template-columns: 1fr 1fr; }
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border: 1px solid rgba(140, 106, 46, 0.55);
+      background: rgba(255, 252, 245, 0.78);
+      color: var(--wine-deep);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip:has(input:checked) {
+      background: rgba(74, 15, 28, 0.08);
+      border-color: var(--wine);
+    }
+
+    .chip input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--wine);
+      margin: 0;
+    }
+
+    .helper {
+      font-size: 0.88rem;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .output-box {
+      margin-top: 26px;
+      padding: 20px;
+      background: rgba(74, 15, 28, 0.045);
+      border: 1px solid rgba(198, 161, 91, 0.6);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .url-preview {
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      background: rgba(255, 252, 245, 0.92);
+      border: 1px solid rgba(140, 106, 46, 0.45);
+      padding: 11px 12px;
+      color: var(--wine-deep);
+      margin-bottom: 16px;
+    }
+
+    .wa-preview {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      line-height: 1.55;
+      background: rgba(255, 252, 245, 0.92);
+      border: 1px solid rgba(140, 106, 46, 0.45);
+      border-left: 3px solid var(--wine);
+      padding: 12px 14px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 22px;
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:focus-visible, .chip:focus-within, .input:focus-visible, .select:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--wine);
+      color: var(--ivory);
+      border-color: var(--gold);
+      box-shadow: 0 6px 16px rgba(43, 7, 16, 0.28);
+    }
+
+    .btn-primary:hover { background: var(--wine-soft); }
+
+    .btn-outline {
+      background: rgba(255, 252, 245, 0.85);
+      color: var(--wine);
+      border-color: var(--gold-deep);
+    }
+
+    .btn-outline:hover { background: rgba(198, 161, 91, 0.15); }
+
+    .status {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--wine);
+      min-height: 1.5em;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Personal Guest Link Builder</p>
+    <p class="couple">Vrunda &amp; Kashyap</p>
+    <h1>Create an Invitation Link</h1>
+    <p class="subtitle">Personalize the greeting, meal invitation, and events for each guest, then share it directly on WhatsApp.</p>
+    <div class="divider" aria-hidden="true"></div>
+
+    <div class="field">
+      <label for="base-url">Invitation Page URL</label>
+      <input type="url" id="base-url" class="input" placeholder="https://your-site.example/index.html" />
+      <div class="helper">Once hosted, confirm the live address of index.html above.</div>
+    </div>
+
+    <div class="field">
+      <label for="guest-name">Guest Name</label>
+      <input type="text" id="guest-name" class="input" maxlength="80" placeholder="e.g. Mr. &amp; Mrs. Patel" />
+    </div>
+
+    <div class="field">
+      <span class="legend">Invited Party</span>
+      <div class="checks" role="radiogroup" aria-label="Invited party">
+        <label class="chip"><input type="radio" name="for" value="" checked /> Leave blank</label>
+        <label class="chip"><input type="radio" name="for" value="self" /> Yourself</label>
+        <label class="chip"><input type="radio" name="for" value="couple" /> Both of you</label>
+        <label class="chip"><input type="radio" name="for" value="family" /> With family</label>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label for="lunch-mode">Wedding Lunch (12:00 PM)</label>
+        <select id="lunch-mode" class="select">
+          <option value="">Not specified</option>
+          <option value="all">All</option>
+          <option value="num">Specific number</option>
+        </select>
+        <input type="number" id="lunch-num" class="input" min="1" max="30" placeholder="e.g. 2" style="margin-top:8px; display:none;" />
+      </div>
+
+      <div class="field">
+        <label for="dinner-mode">Wedding Dinner (7:00 PM)</label>
+        <select id="dinner-mode" class="select">
+          <option value="">Not specified</option>
+          <option value="all">All</option>
+          <option value="num">Specific number</option>
+        </select>
+        <input type="number" id="dinner-num" class="input" min="1" max="30" placeholder="e.g. 4" style="margin-top:8px; display:none;" />
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="legend">Invited Events</span>
+      <div class="checks">
+        <label class="chip"><input type="checkbox" id="ev-mehndi" value="mehndi" checked /> Mehndi</label>
+        <label class="chip"><input type="checkbox" id="ev-sangeet" value="sangeet" checked /> Sangeet</label>
+        <label class="chip"><input type="checkbox" id="ev-wedding" value="wedding" checked /> Wedding</label>
+      </div>
+    </div>
+
+    <section class="output-box" aria-label="Generated invitation link">
+      <label>Generated Link</label>
+      <div class="url-preview" id="url-out"></div>
+
+      <label>WhatsApp Message Preview</label>
+      <div class="wa-preview" id="wa-out"></div>
+
+      <div class="btn-row">
+        <button type="button" id="copy-btn" class="btn btn-primary">Copy Link</button>
+        <a id="wa-btn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+        <a id="preview-btn" class="btn btn-outline" href="#" target="_blank" rel="noopener noreferrer">Open Invitation</a>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var baseInput = document.getElementById('base-url');
+      var nameInput = document.getElementById('guest-name');
+      var lunchMode = document.getElementById('lunch-mode');
+      var lunchNum = document.getElementById('lunch-num');
+      var dinnerMode = document.getElementById('dinner-mode');
+      var dinnerNum = document.getElementById('dinner-num');
+      var evMehndi = document.getElementById('ev-mehndi');
+      var evSangeet = document.getElementById('ev-sangeet');
+      var evWedding = document.getElementById('ev-wedding');
+      var urlOut = document.getElementById('url-out');
+      var waOut = document.getElementById('wa-out');
+      var waBtn = document.getElementById('wa-btn');
+      var previewBtn = document.getElementById('preview-btn');
+      var copyBtn = document.getElementById('copy-btn');
+      var statusEl = document.getElementById('status');
+
+      try {
+        baseInput.value = new URL('index.html', window.location.href).toString();
+      } catch (e) {
+        baseInput.value = 'index.html';
+      }
+
+      function toggleNumInput(selectEl, numEl) {
+        numEl.style.display = selectEl.value === 'num' ? 'block' : 'none';
+      }
+
+      function getSelectedFor() {
+        var checked = document.querySelector('input[name="for"]:checked');
+        return checked ? checked.value : '';
+      }
+
+      function build() {
+        toggleNumInput(lunchMode, lunchNum);
+        toggleNumInput(dinnerMode, dinnerNum);
+
+        var rawBase = baseInput.value.trim() || 'index.html';
+        var params = new URLSearchParams();
+        var guest = nameInput.value.trim();
+        var inviteFor = getSelectedFor();
+
+        if (guest) params.set('name', guest);
+        if (inviteFor) params.set('for', inviteFor);
+
+        if (lunchMode.value === 'all') {
+          params.set('lunch', 'all');
+        } else if (lunchMode.value === 'num' && parseInt(lunchNum.value, 10) > 0) {
+          params.set('lunch', String(Math.min(30, parseInt(lunchNum.value, 10))));
+        }
+
+        if (dinnerMode.value === 'all') {
+          params.set('dinner', 'all');
+        } else if (dinnerMode.value === 'num' && parseInt(dinnerNum.value, 10) > 0) {
+          params.set('dinner', String(Math.min(30, parseInt(dinnerNum.value, 10))));
+        }
+
+        var evs = [];
+        if (evMehndi.checked) evs.push('mehndi');
+        if (evSangeet.checked) evs.push('sangeet');
+        if (evWedding.checked) evs.push('wedding');
+        if (evs.length > 0) {
+          params.set('events', evs.join(','));
+        }
+
+        var cleanBase = rawBase.split('?')[0].split('#')[0];
+        var qs = params.toString();
+        var finalUrl = qs ? (cleanBase + '?' + qs) : cleanBase;
+
+        var partyText = '';
+        if (inviteFor === 'self') partyText = 'We warmly invite you';
+        else if (inviteFor === 'couple') partyText = 'We warmly invite both of you';
+        else if (inviteFor === 'family') partyText = 'We warmly invite you and your family';
+        else partyText = 'We warmly invite you';
+
+        var greeting = guest ? ('Jai Shri Swaminarayan, ' + guest + ',') : 'Jai Shri Swaminarayan,';
+        var waMsg =
+          greeting + '\n\n' +
+          partyText + ' to celebrate the wedding of Vrunda & Kashyap on Friday, 22 January 2027 in Vadodara.\n\n' +
+          'Please open your personal invitation here:\n' +
+          finalUrl;
+
+        urlOut.textContent = finalUrl;
+        waOut.textContent = waMsg;
+        waBtn.href = 'https://wa.me/?text=' + encodeURIComponent(waMsg);
+        previewBtn.href = finalUrl;
+      }
+
+      copyBtn.addEventListener('click', function () {
+        var text = urlOut.textContent;
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            statusEl.textContent = 'Link copied to clipboard.';
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand('copy');
+          statusEl.textContent = 'Link copied to clipboard.';
+        } catch (err) {
+          statusEl.textContent = 'Please select and copy the link above.';
+        }
+        document.body.removeChild(ta);
+      }
+
+      [baseInput, nameInput, lunchMode, lunchNum, dinnerMode, dinnerNum, evMehndi, evSangeet, evWedding].forEach(function (el) {
+        el.addEventListener('input', build);
+        el.addEventListener('change', build);
+      });
+      document.querySelectorAll('input[name="for"]').forEach(function (el) {
+        el.addEventListener('change', build);
+      });
+
+      build();
+    })();
+  </script>
+</body>
+</html>
